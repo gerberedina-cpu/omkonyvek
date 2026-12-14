@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OM Könyvek | Főoldal</title>
+    <style>
+        /* Alapbeállítások */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #e8f5e9; 
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* REPKEDŐ KÖNYVEK HÁTTÉR */
+        .flying-books-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .flying-book {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.15;
+            animation: flyAround 25s infinite linear;
+            bottom: -50px;
+        }
+
+        .fb1 { left: 10%; animation-duration: 20s; animation-delay: 0s; }
+        .fb2 { left: 30%; animation-duration: 28s; animation-delay: 3s; font-size: 32px; }
+        .fb3 { left: 55%; animation-duration: 22s; animation-delay: 7s; }
+        .fb4 { left: 75%; animation-duration: 32s; animation-delay: 2s; font-size: 28px; }
+        .fb5 { left: 90%; animation-duration: 25s; animation-delay: 12s; }
+
+        @keyframes flyAround {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.2; }
+            90% { opacity: 0.2; }
+            100% { transform: translateY(-110vh) rotate(360deg) translateX(50px); opacity: 0; }
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Fejléc */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            letter-spacing: 1px;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            justify-content: flex-end;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li { margin-left: 20px; position: relative; }
+        nav ul li a { font-weight: 500; color: #555; transition: color 0.3s; }
+        nav ul li a:hover { color: #d35400; }
+
+        /* KORCSOPORTOK DROPDOWN MENÜ STÍLUS */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 6px;
+            padding: 10px 0;
+            min-width: 170px;
+            z-index: 1001;
+            flex-direction: column;
+            border-top: 3px solid #d35400;
+        }
+
+        .dropdown-menu li {
+            margin-left: 0 !important;
+            width: 100%;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 8px 16px;
+            font-size: 14px;
+            color: #333;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #f8f9fa;
+            color: #d35400;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: flex;
+        }
+
+        /* Kosár és Bejelentkezés */
+        .auth-zone {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 25px;
+        }
+
+        .cart-trigger-btn {
+            background-color: #e67e22; color: white; border: none; padding: 8px 15px;
+            border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 14px; transition: background 0.2s;
+        }
+        .cart-trigger-btn:hover { background-color: #d35400; }
+
+        .login-trigger-btn {
+            background-color: #2c3e50; color: #fff; padding: 8px 18px; border-radius: 20px;
+            font-size: 14px; font-weight: bold; cursor: pointer; border: none; transition: background 0.2s;
+        }
+        .login-trigger-btn:hover { background-color: #34495e; }
+
+        .user-badge {
+            display: none; background-color: #2c3e50; color: white; padding: 8px 18px;
+            border-radius: 20px; font-weight: bold; font-size: 14px; cursor: pointer; transition: opacity 0.2s;
+        }
+        .user-badge:hover { opacity: 0.9; }
+
+        /* Hős szekció */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 60vh; display: flex; align-items: center; text-align: center; color: #fff;
+        }
+        .hero h1 { font-size: 48px; margin-bottom: 15px; }
+        .hero p { font-size: 20px; margin-bottom: 25px; }
+
+        .btn {
+            display: inline-block; background-color: #d35400; color: #fff; padding: 12px 30px;
+            border-radius: 5px; font-weight: bold; transition: background 0.3s; cursor: pointer; border: none; text-align: center;
+        }
+        .btn:hover { background-color: #e67e22; }
+
+        /* Szekciók */
+        section { padding: 60px 0; position: relative; z-index: 2; }
+        .section-title { text-align: center; font-size: 32px; margin-bottom: 40px; position: relative; color: #2c3e50; display: flex; justify-content: center; align-items: center; gap: 15px; }
+        .section-title::after { content: ''; display: block; width: 50px; height: 3px; background-color: #d35400; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+        .about p { text-align: center; max-width: 800px; margin: 0 auto; font-size: 18px; color: #666; }
+
+        /* TOOLTIP */
+        .secret-tooltip-container { position: relative; display: inline-block; }
+        .secret-question-btn { background-color: #7f8c8d; color: white; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; font-weight: bold; cursor: help; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: background 0.2s, transform 0.2s; }
+        .secret-question-btn:hover { background-color: #2c3e50; transform: scale(1.15) rotate(15deg); }
+        .secret-tooltip-text { visibility: hidden; width: 250px; background-color: #2c3e50; color: #fff; text-align: left; border-radius: 6px; padding: 12px; position: absolute; z-index: 99; bottom: 130%; left: 50%; transform: translateX(-50%); box-shadow: 0 4px 15px rgba(0,0,0,0.3); opacity: 0; transition: opacity 0.3s; font-size: 14px; line-height: 1.4; font-weight: normal; border-left: 4px solid #e67e22; }
+        .secret-tooltip-text::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: #2c3e50 transparent transparent transparent; }
+        .secret-tooltip-container:hover .secret-tooltip-text { visibility: visible; opacity: 1; }
+
+        /* TERMÉKSOR */
+        .slider-wrapper { position: relative; display: flex; align-items: center; width: 100%; }
+        .books-slider { display: flex; gap: 30px; overflow-x: auto; scroll-behavior: smooth; padding: 20px 10px; width: 100%; scrollbar-width: none; }
+        .books-slider::-webkit-scrollbar { display: none; }
+        .slider-arrow-btn { background-color: #d35400; color: white; border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: background 0.2s, transform 0.2s; flex-shrink: 0; margin-left: 15px; z-index: 10; }
+        .slider-arrow-btn:hover { background-color: #e67e22; transform: scale(1.1); }
+
+        .book-card { background: #fff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); text-align: center; padding: 25px; display: flex; flex-direction: column; align-items: center; width: 330px; min-width: 330px; justify-content: space-between; }
+        .cover-wrapper { position: relative; overflow: hidden; margin-bottom: 20px; border-radius: 4px; display: flex; justify-content: center; align-items: center; }
+
+        /* KÉPGALÉRIA */
+        .kuflik-gallery { position: relative; width: 200px; height: 280px; display: flex; align-items: center; justify-content: center; background: #fcfcfc; border: 1px solid #ddd; border-radius: 6px; }
+        .gallery-img { display: none; width: 100%; height: 100%; object-fit: contain; }
+        .gallery-img.active { display: block; }
+        .gal-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background-color: rgba(211, 84, 0, 0.85); color: white; border: none; width: 35px; height: 35px; border-radius: 50%; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: background 0.2s; }
+        .gal-nav-btn:hover { background-color: rgba(230, 126, 34, 1); }
+        .gal-prev { left: 5px; }
+        .gal-next { right: 5px; }
+
+        /* Egyedi borító stílusok */
+        .book-cover-custom { width: 200px; height: 280px; background-color: #ffffff; border: 4px solid #000000; padding: 20px 15px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; font-family: 'Arial', sans-serif; font-style: italic; font-weight: bold; color: #000000; box-shadow: 2px 2px 8px rgba(0,0,0,0.15); transition: transform 0.3s ease-in-out; }
+        .cover-author { font-size: 16px; text-transform: uppercase; }
+        .cover-title { font-size: 16px; text-transform: uppercase; margin-top: 15px; }
+        .cover-subtitle { font-size: 14px; text-transform: uppercase; margin-top: auto; margin-bottom: auto; }
+        .cover-publisher { font-size: 11px; text-transform: uppercase; text-align: center; }
+
+        /* Edukációs borító stílus */
+        .edu-cover-custom { width: 200px; height: 280px; background: linear-gradient(180deg, #1e5799 0%, #2989d8 50%, #207cca 51%, #7db9e8 100%); border: 3px solid #27ae60; padding: 18px 15px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; color: #fff; box-shadow: 3px 3px 10px rgba(0,0,0,0.2); border-radius: 6px; }
+        .edu-author { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #f1c40f; }
+        .edu-title { font-size: 20px; font-weight: bold; margin-top: 10px; color: #ffffff; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); }
+        .edu-icon { font-size: 40px; margin: 10px 0; }
+        .edu-publisher { font-size: 9px; font-weight: bold; text-transform: uppercase; color: #ffffff; background-color: rgba(39, 174, 96, 0.85); padding: 4px 2px; border-radius: 3px; line-height: 1.2; }
+
+        /* Párizsi borító stílus */
+        .paris-cover-custom { width: 200px; height: 280px; background: linear-gradient(180deg, #1a2a3a 0%, #3a1a2a 100%); border: 2px solid #d4af37; padding: 18px 15px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; color: #fff; box-shadow: 3px 3px 10px rgba(0,0,0,0.3); border-radius: 4px; }
+        .paris-author { font-size: 13px; font-weight: 600; letter-spacing: 1px; color: #e0e0e0; text-transform: uppercase; }
+        .paris-title { font-size: 20px; font-family: 'Georgia', serif; font-style: italic; color: #f39c12; margin-top: 10px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); }
+        .paris-eiffel { font-size: 38px; margin: 5px 0; }
+        .paris-illustrator { font-size: 11px; color: #bdc3c7; font-style: italic; }
+        .paris-publisher { font-size: 10px; font-weight: bold; letter-spacing: 2px; color: #d4af37; border-top: 1px solid rgba(212,175,55,0.4); padding-top: 5px; }
+
+        .lake-cover-custom { width: 200px; height: 280px; background-color: #ffffff; border: 4px solid #000000; border-radius: 30px; padding: 20px 15px; display: flex; flex-direction: column; text-align: left; font-family: 'Arial', sans-serif; font-weight: bold; color: #000000; box-shadow: 2px 2px 8px rgba(0,0,0,0.15); transition: transform 0.3s ease-in-out; position: relative; }
+        .lake-text-author1 { font-size: 18px; text-transform: uppercase; margin-left: 5px; }
+        .lake-text-author2 { font-size: 18px; text-transform: uppercase; margin-left: 35px; margin-top: -2px; }
+        .lake-text-title1 { font-size: 15px; text-transform: uppercase; margin-left: 55px; margin-top: 10px; }
+        .lake-text-title2 { font-size: 15px; text-transform: uppercase; margin-left: 95px; margin-top: -2px; }
+        .lake-text-title3 { font-size: 15px; text-transform: uppercase; margin-left: 115px; margin-top: -2px; }
+        .lake-drawing-area { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 5px; }
+        .lake-pool { width: 90px; height: 35px; background-color: #87ceeb; border: 2px solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; position: relative; }
+        .lake-pool::after { content: '🪱'; position: absolute; top: -10px; font-size: 16px; }
+        .lake-logo { font-size: 11px; font-weight: bold; margin-bottom: 5px; margin-right: 5px; }
+
+        .boardgame-cover-custom { width: 220px; height: 220px; background: linear-gradient(135deg, #2980b9, #2c3e50); border: 5px solid #f1c40f; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; font-family: 'Comic Sans MS', sans-serif; color: #ffffff; box-shadow: 2px 2px 8px rgba(0,0,0,0.2); border-radius: 10px; transition: transform 0.3s ease-in-out; }
+        .game-title { font-size: 18px; font-weight: bold; color: #f1c40f; text-transform: uppercase; margin-top: 20px; text-shadow: 1px 1px 2px #000; }
+        .game-creator { font-size: 13px; font-style: italic; }
+        .game-pub { font-size: 12px; font-weight: bold; background-color: #f1c40f; color: #000; padding: 2px; border-radius: 3px; width: fit-content; margin: 0 auto; }
+
+        .kuflik-cover-custom { width: 230px; height: 170px; background-color: #2d8a8e; border-left: 12px solid #e84393; border-top: 2px solid #257377; border-right: 2px solid #257377; border-bottom: 2px solid #257377; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; color: #fff; box-shadow: 3px 3px 10px rgba(0,0,0,0.2); background-image: radial-gradient(#3ca1a5 20%, transparent 20%), radial-gradient(#3ca1a5 20%, transparent 20%); background-size: 15px 15px; background-position: 0 0, 7.5px 7.5px; transition: transform 0.3s ease-in-out; }
+        .kuflik-author { font-family: 'Courier New', monospace; font-weight: bold; background: rgba(255,255,255,0.8); color: #2d8a8e; padding: 2px 6px; font-size: 13px; width: fit-content; align-self: flex-start; border-radius: 3px; }
+        .kuflik-title { font-family: 'Comic Sans MS', cursive, sans-serif; font-size: 18px; font-weight: bold; color: #fff; text-shadow: 2px 2px #e84393; margin-top: 10px; }
+        .kuflik-sub { font-family: 'Comic Sans MS', sans-serif; font-size: 12px; color: #ffeaa7; margin-bottom: 5px; font-weight: bold; }
+
+        .socks-image-custom { width: 220px; height: 220px; object-fit: contain; border: 1px solid #ddd; border-radius: 6px; padding: 5px; background: #fff; transition: transform 0.3s ease-in-out; }
+
+        .book-card h3 { font-size: 19px; margin: 10px 0 5px 0; color: #2c3e50; min-height: 56px; display: flex; align-items: center; justify-content: center; }
+        .book-card .meta-info { color: #777; font-size: 14px; margin-bottom: 5px; }
+        .book-card .publisher-info { color: #777; font-size: 12px; margin-bottom: 10px; }
+        
+        .price-tag { margin-bottom: 15px; font-size: 16px; }
+        .old-price { text-decoration: line-through; color: #95a5a6; margin-right: 10px; }
+        .current-price { font-weight: bold; color: #e74c3c; font-size: 20px; }
+        .normal-price { font-weight: bold; color: #2c3e50; font-size: 20px; }
+
+        /* Mennyiség Szabályzó */
+        .quantity-controller { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 12px; }
+        .qty-btn { background-color: #bdc3c7; color: #2c3e50; border: none; width: 32px; height: 32px; font-size: 18px; font-weight: bold; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .qty-btn:hover { background-color: #95a5a6; }
+        .qty-number { font-size: 18px; font-weight: bold; min-width: 25px; text-align: center; }
+
+        .button-group { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+        .cart-btn { background-color: #2980b9; font-size: 13px; padding: 10px 15px; border-radius: 4px; border: none; color: white; cursor: pointer; font-weight: bold; transition: background 0.2s; }
+        .cart-btn:hover { background-color: #3498db; }
+
+        /* FELIRATKOZÁS DESIGN */
+        .subscribe-section { background-color: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 40px; max-width: 650px; margin: 40px auto; text-align: center; }
+        .subscribe-section p { color: #666; margin-bottom: 20px; }
+
+        /* Kapcsolat */
+        .contact { background-color: #daebd9; text-align: center; }
+        .contact p { font-size: 18px; margin-bottom: 15px; }
+        .contact-email { font-size: 24px; font-weight: bold; color: #d35400; display: inline-block; margin-bottom: 20px; }
+        .sub-emails { margin-top: 10px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; color: #555; align-items: center; }
+        .contact-row { display: flex; gap: 15px; justify-content: center; align-items: center; flex-wrap: wrap; }
+        .sub-emails a { font-weight: bold; color: #2c3e50; transition: color 0.2s; cursor: pointer; }
+        .sub-emails a:hover { color: #d35400; text-decoration: underline; }
+
+        /* ADMIN SZEKCIÓ */
+        #adminSection { display: none; background-color: #fff; border-top: 4px solid #c0392b; }
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 15px; margin-bottom: 40px; }
+        .admin-table th, .admin-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .admin-table th { background-color: #2c3e50; color: white; }
+        .admin-table tr:nth-child(even) { background-color: #f2f2f2; }
+        
+        .email-select-wrapper { display: flex; align-items: center; border: 1px solid #ccc; border-radius: 4px; overflow: hidden; background-color: #fff; max-width: 100%; }
+        .email-select-wrapper input { border: none !important; flex: 1; padding: 8px; font-size: 13px; width: 50%; }
+        .email-domain-dropdown { background-color: #eee; border: none; border-left: 1px solid #ccc; padding: 8px 5px; font-weight: bold; color: #333; font-size: 12px; outline: none; cursor: pointer; max-width: 50%; }
+        
+        .embk-display-box { background-color: #e1f5fe; border: 1px solid #b3e5fc; padding: 10px 15px; border-radius: 4px; font-weight: bold; color: #0277bd; display: inline-block; margin-top: 5px; font-size: 14px; }
+        .admin-panel-box { background-color: #fdf2f2; border: 2px dashed #c0392b; padding: 25px; border-radius: 6px; max-width: 650px; margin: 30px auto 0 auto; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .admin-panel-box h3 { color: #c0392b; margin-bottom: 15px; font-size: 20px; }
+        .admin-sender-info { background: #e74c3c; color: white; padding: 5px 10px; font-size: 13px; font-weight: bold; border-radius: 4px; display: inline-block; margin-bottom: 15px; }
+
+        .permission-block { display: none; }
+        footer { background-color: #2c3e50; color: #fff; text-align: center; padding: 20px 0; font-size: 14px; }
+
+        /* MODALOK */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); align-items: center; justify-content: center; }
+        .modal-content { background-color: #fff; padding: 30px; border-radius: 8px; width: 90%; max-width: 480px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); position: relative; max-height: 90vh; overflow-y: auto; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer; }
+        .close-btn:hover { color: #333; }
+        .modal h2 { margin-bottom: 15px; color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        .cart-items-list { margin-bottom: 20px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed #eee; }
+        .cart-total-display { text-align: right; font-size: 18px; font-weight: bold; color: #2c3e50; margin: 15px 0; padding-top: 10px; border-top: 2px solid #eee; }
+
+        .form-group { margin-bottom: 12px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: #d35400; outline: none; }
+
+        .submit-btn { width: 100%; background-color: #27ae60; border: none; color: white; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        .submit-btn:hover { background-color: #2ecc71; }
+        .logout-btn { width: 100%; background-color: #c0392b; border: none; color: white; padding: 10px; font-size: 14px; font-weight: bold; border-radius: 4px; cursor: pointer; margin-top: 20px; }
+        .logout-btn:hover { background-color: #e74c3c; }
+        .remove-item-btn { background-color: #e74c3c; color: white; border: none; padding: 4px 8px; border-radius: 3px; cursor: pointer; font-size: 11px; }
+    </style>
+</head>
+<body>
+
+    <div class="flying-books-container">
+        <div class="flying-book fb1">📕</div>
+        <div class="flying-book fb2">📗</div>
+        <div class="flying-book fb3">📘</div>
+        <div class="flying-book fb4">📙</div>
+        <div class="flying-book fb5">📕</div>
+    </div>
+
+    <!-- Fejléc -->
+    <header>
+        <div class="container">
+            <div class="logo">OM KÖNYVEK</div>
+            <div class="nav-container">
+                <nav>
+                    <ul>
+                        <li><a href="#fooldal">Főoldal</a></li>
+                        <li><a href="#rolunk">Rólunk</a></li>
+                        <li><a href="#edukacio">Edukáció</a></li>
+                        
+                        <!-- KORCSOPORTOK DROPDOWN MENÜ -->
+                        <li class="dropdown">
+                            <a href="#">Korcsoportok &#9662;</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#konyvek">Bölcsiseknek</a></li>
+                                <li><a href="#konyvek">Ovisoknak</a></li>
+                                <li><a href="#konyvek">Kisiskolásoknak</a></li>
+                                <li><a href="#konyvek">Kamaszoknak</a></li>
+                                <li><a href="#konyvek">Felnőtteknek</a></li>
+                            </ul>
+                        </li>
+
+                        <li><a href="#konyvek">Kínálatunk</a></li>
+                        <li><a href="#feliratkozas">Feliratkozás</a></li>
+                        <li id="adminMenuLink" style="display: none;"><a href="#adminSection" style="color: #c0392b; font-weight: bold;">Vezérlőpult (Admin)</a></li>
+                        <li><a href="#kapcsolat">Kapcsolat</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="auth-zone">
+                    <button class="cart-trigger-btn" onclick="openCartModal()">Kosaram 🛒 (<span id="cartCount">0</span>)</button>
+                    <button id="loginBtn" class="login-trigger-btn" onclick="openModal('loginModal')">Bejelentkezés</button>
+                    <div id="userBadge" class="user-badge" onclick="openModal('profileModal')"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hős szekció -->
+    <section id="fooldal" class="hero">
+        <div class="container">
+            <h1 id="hero-title-text">Fedezd fel az OM Könyvek világát</h1>
+            <p id="hero-sub-text">Értékes gondolatok, inspiráló történetek és minőségi termékek egy helyen.</p>
+            <a href="#konyvek" class="btn">Böngészés</a>
+        </div>
+    </section>
+
+    <!-- Rólunk rész -->
+    <section id="rolunk" class="about">
+        <div class="container">
+            <h2 class="section-title">Rólunk</h2>
+            <p id="about-text">Az OM Könyvek elkötelezett amellett, hogy olyan minőségi kiadványokat és játékokat juttasson el a családokhoz, amelyek közelebb hozzák egymáshoz az embereket.</p>
+        </div>
+    </section>
+
+    <!-- Kínálatunk -->
+    <section id="konyvek">
+        <div class="container">
+            <h2 class="section-title">
+                Kiemelt termékeink 
+                <div class="secret-tooltip-container">
+                    <button class="secret-question-btn">?</button>
+                    <div class="secret-tooltip-text">
+                        <strong>Író/illusztrátor:</strong> Orosz Marcell<br>
+                        <strong>Cím:</strong> Szivecskefej és a tó<br>
+                        <strong>Kiadó:</strong> OM Könyvek
+                    </div>
+                </div>
+            </h2>
+
+            <div class="slider-wrapper">
+                <div class="books-slider" id="booksSlider">
+
+                    <!-- EDUKÁCIÓS TERMÉK: ÁLLATOK A VADONBAN -->
+                    <div class="book-card" id="card-allatokvadonban">
+                        <div class="cover-wrapper">
+                            <div class="edu-cover-custom">
+                                <div class="edu-author" id="display-author-allatokvadonban">Horváth Zsombor</div>
+                                <div class="edu-title" id="display-title-allatokvadonban">Állatok A Vadonban</div>
+                                <div class="edu-icon">🦁🌿</div>
+                                <div class="edu-publisher" id="display-pub-allatokvadonban">SZERETEM A KÖRNYEZETT ÁLLATAIT KÖNYVKIADÓ</div>
+                            </div>
+                        </div>
+                        <h3 id="card-title-allatokvadonban">Állatok A Vadonban</h3>
+                        <p class="meta-info">Szerző: <span id="card-author-allatokvadonban">Horváth Zsombor</span></p>
+                        <p class="publisher-info">Kiadó: <span id="card-pub-allatokvadonban">SZERETEM A KÖRNYEZETT ÁLLATAIT KÖNYVKIADÓ</span></p>
+                        <div class="price-tag"><span class="normal-price" id="card-price-allatokvadonban">1499</span> Ft</div>
+                        <div class="quantity-controller">
+                            <button class="qty-btn" onclick="changeCounter('allatokvadonban', -1)">-</button>
+                            <span class="qty-number" id="count-allatokvadonban">0</span>
+                            <button class="qty-btn" onclick="changeCounter('allatokvadonban', 1)">+</button>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn cart-btn" onclick="addSelectedToCart('allatokvadonban', 'Állatok A Vadonban (Könyv)', 1499)">Kosárba (CSAK KÉZPÉNZ!)</button>
+                        </div>
+                    </div>
+
+                    <!-- FELNŐTT KÖNYV: SZERELEM PÁRIZSBAN -->
+                    <div class="book-card" id="card-paris">
+                        <div class="cover-wrapper">
+                            <div class="paris-cover-custom">
+                                <div class="paris-author" id="display-author-paris">Danjvokics Csaba</div>
+                                <div class="paris-title" id="display-title-paris">Szerelem Párizsban</div>
+                                <div class="paris-eiffel">🗼</div>
+                                <div class="paris-illustrator">Rajzolta: Takács Szilvia</div>
+                                <div class="paris-publisher" id="display-pub-paris">OM Könyvek</div>
+                            </div>
+                        </div>
+                        <h3 id="card-title-paris">Szerelem Párizsban</h3>
+                        <p class="meta-info">Író: <span id="card-author-paris">Danjvokics Csaba</span></p>
+                        <p class="meta-info" style="font-size: 13px; color: #555;">Rajzolta: Takács Szilvia</p>
+                        <p class="publisher-info">Kiadó: <span id="card-pub-paris">OM Könyvek</span></p>
+                        <div class="price-tag"><span class="normal-price" id="card-price-paris">3890</span> Ft</div>
+                        <div class="quantity-controller">
+                            <button class="qty-btn" onclick="changeCounter('paris', -1)">-</button>
+                            <span class="qty-number" id="count-paris">0</span>
+                            <button class="qty-btn" onclick="changeCounter('paris', 1)">+</button>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn cart-btn" onclick="addSelectedToCart('paris', 'Szerelem Párizsban (Könyv)', 3890)">Kosárba (CSAK KÉZPÉNZ!)</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 1. TERMÉK -->
+                    <div class="book-card" id="card-furcsa">
+                        <div class="cover-wrapper">
+                            <div class="book-cover-custom">
+                                <div class="cover-author" id="display-author-furcsa">Orosz Marcell</div>
+                                <div class="cover-title" id="display-title-furcsa">Egy furcsa<br>család naplója</div>
+                                <div class="cover-subtitle">A sűrűségin</div>
+                                <div class="cover-publisher" id="display-pub-furcsa">OM/Pagony</div>
+                            </div>
+                        </div>
+                        <h3 id="card-title-furcsa">Egy furcsa család naplója</h3>
+                        <p class="meta-info">Szerző: <span id="card-author-furcsa">Orosz Marcell</span></p>
+                        <p class="publisher-info">Kiadó: <span id="card-pub-furcsa">OM Könyvek / Pagony</span></p>
+                        <div class="price-tag">
+                            <span class="old-price">2399 Ft</span>
+                            <span class="current-price" id="card-price-furcsa">1299</span> Ft
+                        </div>
+                        <div class="quantity-controller">
+                            <button class="qty-btn" onclick="changeCounter('furcsa', -1)">-</button>
+                            <span class="qty-number" id="count-furcsa">0</span>
+                            <button class="qty-btn" onclick="changeCounter('furcsa', 1)">+</button>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn cart-btn" onclick="addSelectedToCart('furcsa', 'Egy furcsa család naplója (Könyv)', 1299)">Kosárba (CSAK KÉZPÉNZ!)</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. TERMÉK -->
+                    <div class="book-card" id="card-farocska">
+                        <div class="cover-wrapper">
+                            <div class="boardgame-cover-custom">
+                                <div class="game-creator" id="display-author-farocska">Orosz Marcell</div>
+                                <div class="game-title" id="display-title-farocska">Az én farocskám<br>– társas –</div>
+                                <div class="game-pub" id="display-pub-farocska">PAGONY</div>
+                            </div>
+                        </div>
+                        <h3 id="card-title-farocska">Az én farocskám - társas</h3>
+                        <p class="meta-info">Készítő: <span id="card-author-farocska">Orosz Marcell</span></p>
+                        <p class="publisher-info">Kiadó: <span id="card-pub-farocska">Pagony</span></p>
+                        <div class="price-tag"><span class="normal-price" id="card-price-farocska">3991</span> Ft</div>
+                        <div class="quantity-controller">
+                            <button class="qty-btn" onclick="changeCounter('farocska', -1)">-</button>
+                            <span class="qty-number" id="count-farocska">0</span>
+                            <button class="qty-btn" onclick="changeCounter('farocska', 1)">+</button>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn cart-btn" onclick="addSelectedToCart('farocska', 'Az én farocskám - társas', 3991)">Kosárba (CSAK KÉZPÉNZ!)</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. TERMÉK -->
+                    <div class="book-card" id="card-kuflik">
+                        <div class="cover-wrapper">
+                            <div class="kuflik-cover-custom">
+                                <div class="kuflik-author" id="display-author-kuflik">Dániel András</div>
+                                <div class="kuflik-title" id="display-title-kuflik">A kuflik<br>és a nagy eső</div>
+                                <div class="kuflik-sub">A szerző rajzaival</div>
+                            </div>
+                        </div>
+                        <h3 id="card-title-kuflik">A kuflik és a nagy eső</h3>
+                        <p class="meta-info">Szerző: <span id="card-author-kuflik">Dániel András</span></p>
+                        <p class="publisher-info">Kiadó: <span id="card-pub-kuflik">Pagony</span></p>
+                        <div class="price-tag"><span class="normal-price" id="card-price-kuflik">2990</span> Ft</div>
+                        <div class="quantity-controller">
+                            <button class="qty-btn" onclick="changeCounter('kuflik', -1)">-</button>
+                            <span class="qty-number" id="count-kuflik">0</span>
+                            <button class="qty-btn" onclick="changeCounter('kuflik', 1)">+</button>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn cart-btn" onclick="addSelectedToCart('kuflik', 'A kuflik és a nagy eső (Könyv)', 2990)">Kosárba (CSAK KÉZPÉNZ!)</button>
+                        </div>
+                    </div>
+
+                    <!-- 4. TERMÉK -->
+                    <div class="book-card" id="card-zokni">
+                        <div class="cover-wrapper">
+                            <img src="pipa zokni.png" alt="Egy furcsa család naplója - pipa zokni" class="socks-image-custom">
+                        </div>
+                        <h3 id="card-title-zokni">Egy furcsa család naplója - pipa zokni</h3>
+                        <p class="meta-info">Gyártó: <span id="card-author-zokni">Men Sock Hungary KFT.</span></p>
+                        <p class="publisher-info">Kategória: <span id="card-pub-zokni">Ruházat</span></p>
+                        <div class="price-tag"><span class="normal-price" id="card-price-zokni">1300</span> Ft</div>
+                        <div class="quantity-controller">
+                            <button class="qty-btn" onclick="changeCounter('zokni', -1)">-</button>
+                            <span class="qty-number" id="count-zokni">0</span>
+                            <button class="qty-btn" onclick="changeCounter('zokni', 1)">+</button>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn cart-btn" onclick="addSelectedToCart('zokni', 'Egy furcsa család naplója - pipa zokni', 1300)">Kosárba (CSAK KÉZPÉNZ!)</button>
+                        </div>
+                    </div>
+
+                    <!-- 5. TERMÉK -->
+                    <div class="book-card" id="card-szivecskefej">
+                        <div class="cover-wrapper">
+                            <div class="lake-cover-custom">
+                                <div class="lake-text-author1" id="display-author-szivecskefej">Orosz</div>
+                                <div class="lake-text-author2">Marcell</div>
+                                <div class="lake-text-title1" id="display-title-szivecskefej">Szivecskefej</div>
+                                <div class="lake-text-title2">és a</div>
+                                <div class="lake-text-title3">patak</div>
+                                <div class="lake-drawing-area">
+                                    <div class="lake-pool"></div>
+                                    <div class="lake-logo" id="display-pub-szivecskefej">OM</div>
+                                </div>
+                            </div>
+                        </div>
+                        <h3 id="card-title-szivecskefej">Szivecskefej és a tó</h3>
+                        <p class="meta-info">Írta és rajzolta: <span id="card-author-szivecskefej">Orosz Marcell</span></p>
+                        <p class="publisher-info">Kiadó: <span id="card-pub-szivecskefej">OM Könyvek</span></p>
+                        <div class="price-tag">
+                            <span class="old-price">4299 Ft</span>
+                            <span class="current-price" id="card-price-szivecskefej">3120</span> Ft
+                        </div>
+                        <div class="quantity-controller">
+                            <button class="qty-btn" onclick="changeCounter('szivecskefej', -1)">-</button>
+                            <span class="qty-number" id="count-szivecskefej">0</span>
+                            <button class="qty-btn" onclick="changeCounter('szivecskefej', 1)">+</button>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn cart-btn" onclick="addSelectedToCart('szivecskefej', 'Szivecskefej és a tó (Könyv)', 3120)">Kosárba (CSAK KÉZPÉNZ!)</button>
+                        </div>
+                    </div>
+
+                    <!-- 6. TERMÉK -->
+                    <div class="book-card" id="card-kuflikbundle">
+                        <div class="cover-wrapper">
+                            <div class="kuflik-gallery">
+                                <img src="IMG_4304.jpeg" class="gallery-img active" id="kufimg-0" onclick="changeGallery(1)">
+                                <img src="IMG_4312.jpeg" class="gallery-img" id="kufimg-1" onclick="changeGallery(1)">
+                                <img src="IMG_4314.jpeg" class="gallery-img" id="kufimg-2" onclick="changeGallery(1)">
+                                
+                                <button class="gal-nav-btn gal-next" id="galBtnNext" onclick="event.stopPropagation(); changeGallery(1)">➔</button>
+                                <button class="gal-nav-btn gal-prev" id="galBtnPrev" style="display: none;" onclick="event.stopPropagation(); changeGallery(-1)">⬅</button>
+                            </div>
+                        </div>
+                        <h3 id="card-title-kuflikbundle">Dániel András könyvgyűjtemény</h3>
+                        <p class="meta-info">Írta és rajzolta: <span id="card-author-kuflikbundle">Dániel András</span></p>
+                        <p class="publisher-info">Kiadó: <span id="card-pub-kuflikbundle">Pagony</span></p>
+                        <div class="price-tag">
+                            <span class="old-price">23920 Ft</span>
+                            <span class="current-price" id="card-price-kuflikbundle">18900</span> Ft
+                        </div>
+                        <div class="quantity-controller">
+                            <button class="qty-btn" onclick="changeCounter('kuflikbundle', -1)">-</button>
+                            <span class="qty-number" id="count-kuflikbundle">0</span>
+                            <button class="qty-btn" onclick="changeCounter('kuflikbundle', 1)">+</button>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn cart-btn" onclick="addSelectedToCart('kuflikbundle', 'Dániel András könyvgyűjtemény (3 nagy kötet)', 18900)">Kosárba (CSAK KÉZPÉNZ!)</button>
+                        </div>
+                    </div>
+
+                </div>
+                <button class="slider-arrow-btn" onclick="slideRight()">➔</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FELIRATKOZÁS MENÜ -->
+    <section id="feliratkozas" style="background-color: #f1f8e9;">
+        <div class="container">
+            <div class="subscribe-section">
+                <h2 class="section-title">Hírlevél Feliratkozás</h2>
+                <p>Iratkozz fel, hogy elsőként értesülj az OM Könyvek exkluzív újdonságairól!</p>
+                
+                <form onsubmit="handleSubscribeSubmit(event)">
+                    <div class="form-group">
+                        <label for="subName">Név *</label>
+                        <input type="text" id="subName" required placeholder="Kérjük add meg a neved">
+                    </div>
+                    <div class="form-group">
+                        <label for="subEmail">E-mail cím *</label>
+                        <input type="email" id="subEmail" required placeholder="pelda@email.hu">
+                    </div>
+                    <div class="form-group">
+                        <label for="subDesc">Leírás / Megjegyzés</label>
+                        <textarea id="subDesc" rows="3" placeholder="Milyen témájú könyvek érdekelnek leginkább?"></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Feliratkozás</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kapcsolat -->
+    <section id="kapcsolat" class="contact">
+        <div class="container">
+            <h2 class="section-title">Kapcsolat</h2>
+            <p>Kérdésed van? Írj nekünk bizalommal!</p>
+            <a href="mailto:info@omkonyvek.hu" class="contact-email">info@omkonyvek.hu</a>
+            
+            <div class="sub-emails">
+                <div class="contact-row">
+                    <span>írói email: <a onclick="openOmMailModal()">oroszmarci96@omkonyvek.hu</a></span>
+                </div>
+                <div class="contact-row">
+                    <span>grafikai email: <a onclick="openGraphicMailModal()">info.om.konyvek@illusztrator.org</a></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMINISZTRÁCIÓ -->
+    <section id="adminSection">
+        <div class="container">
+            
+            <!-- 1. RENDELÉSEK BLOCK -->
+            <div id="block-orders" class="permission-block">
+                <h2 class="section-title" style="color: #c0392b;">Beérkezett Megrendelések</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Kosár tartalma</th>
+                            <th>Vásárló Neve</th>
+                            <th>Telefon</th>
+                            <th>E-mail</th>
+                            <th>Szállítási Cím</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- 2. HÍRLEVELEK ÉS OM MAIL LEVELEK BLOCK -->
+            <div id="block-subscribers" class="permission-block">
+                <h2 class="section-title" style="color: #c0392b; margin-top: 5px;">Hírlevél Feliratkozók & OM Mail Üzenetek</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>E-mail cím</th>
+                            <th>Leírás / Megjegyzés / Üzenet</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subscribersTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- 2/B. GRAFIKAI / ILLUSZTRÁCIÓS ÜZENETEK BLOCK -->
+            <div id="block-graphics" class="permission-block">
+                <h2 class="section-title" style="color: #8e44ad; margin-top: 5px;">🎨 Grafikai / Illusztrációs Üzenetek (Sovány Léna)</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>E-mail cím</th>
+                            <th>Illusztrációs leírás / Részletek</th>
+                        </tr>
+                    </thead>
+                    <tbody id="graphicsTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- 3. REGISZTRÁLT FIÓKOK -->
+            <div id="block-corporate-list" class="permission-block">
+                <h2 class="section-title" style="color: #c0392b; margin-top: 5px;">Regisztrált Biztonságos Fiókok</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Munkatárs Neve</th>
+                            <th>Generált E-mail</th>
+                            <th>Kiosztott Jelszó</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corporateUsersTableBody"></tbody>
+                </table>
+
+                <div class="admin-panel-box" style="border-color: #27ae60; background-color: #f1fcf6;">
+                    <h3 style="color: #27ae60;">Új Védett Fiók Létrehozása</h3>
+                    <form id="corporateRegisterForm" onsubmit="handleCorporateRegister(event)">
+                        <div class="form-group">
+                            <label for="corpFullName">Munkatárs Teljes Neve *</label>
+                            <input type="text" id="corpFullName" required placeholder="pl. Orosz Marcell">
+                        </div>
+                        <div class="form-group">
+                            <label for="corpEmailUser">E-mail azonosító (előtag) *</label>
+                            <div class="email-select-wrapper">
+                                <input type="text" id="corpEmailUser" required placeholder="marcell.orosz">
+                                <select id="corpDomainSelect" class="email-domain-dropdown" onchange="updateEMBKCode()">
+                                    <option value="@omkonyvek.hu">@omkonyvek.hu</option>
+                                    <option value="@admin.om.hu">@admin.om.hu</option>
+                                    <option value="@mpkk.gov.hu">@mpkk.gov.hu</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail biztonsági kód (embk):</label>
+                            <div class="embk-display-box" id="embkCodeDisplay">Kód: 432463</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="corpPassword">Rendszerbelépési Jelszó *</label>
+                            <input type="password" id="corpPassword" required placeholder="******">
+                        </div>
+                        <button type="submit" class="submit-btn" style="background-color: #27ae60;">Biztonsági Fiók Mentése</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 4. EMAIL KÜLDÉS -->
+            <div id="block-emailsender" class="permission-block">
+                <div class="admin-panel-box">
+                    <h3>E-mail Küldése Ügyfélnek</h3>
+                    <div class="admin-sender-info">Küldő feladó: info@omkonyvek.hu</div>
+                    <form onsubmit="sendAdminEmail(event)">
+                        <div class="form-group">
+                            <label for="adminEmailTo">Címzett *</label>
+                            <input type="email" id="adminEmailTo" required placeholder="pelda@ugyfel.hu">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminEmailSubject">Tárgy *</label>
+                            <input type="text" id="adminEmailSubject" required value="OM Könyvek - Visszajelzés">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminEmailMessage">Üzenet szövege *</label>
+                            <textarea id="adminEmailMessage" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" style="background-color: #c0392b;">E-mail indítása</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 5. KÖNYV SZERKESZTÉSE -->
+            <div id="block-bookeditor" class="permission-block">
+                <div class="admin-panel-box" style="border-color: #e67e22; background-color: #fff9f5;">
+                    <h3 style="color: #e67e22;">📖 Könyv Adatainak Szerkesztése (Kiemelt Jogkör)</h3>
+                    <form onsubmit="handleBookEdit(event)">
+                        <div class="form-group">
+                            <label for="editBookTitle">Könyv új címe</label>
+                            <input type="text" id="editBookTitle" placeholder="Egy furcsa család naplója">
+                        </div>
+                        <div class="form-group">
+                            <label for="editBookPrice">Új Ár (Ft)</label>
+                            <input type="number" id="editBookPrice" placeholder="1299">
+                        </div>
+                        <button type="submit" class="submit-btn" style="background-color: #e67e22;">Módosítások Élesítése</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 6. EGÉSZ OLDAL MÓDOSÍTÁSA (Legenfőbb Admin Extra Modul) -->
+            <div id="block-full-site-editor" class="permission-block">
+                <h2 class="section-title" style="color: #8e44ad; border-bottom: 3px solid #8e44ad; padding-bottom: 5px;">⚡ EGÉSZ OLDAL MÓDOSÍTÁSA (Legfőbb Admin Extra Modul)</h2>
+                
+                <!-- ÚJ KÖNYV HOZZÁADÁSA -->
+                <div class="admin-panel-box" style="border-color: #8e44ad; background-color: #fcf8ff; max-width: 100%; margin-bottom: 30px;">
+                    <h3 style="color: #8e44ad;">➕ Új Könyv / Termék Hozzáadása a Weboldalhoz</h3>
+                    <form onsubmit="handleAddNewBook(event)">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="newBookTitle">Termék Címe *</label>
+                                <input type="text" id="newBookTitle" required placeholder="pl. Az Erdei Manó Története">
+                            </div>
+                            <div class="form-group">
+                                <label for="newBookAuthor">Író / Szerző / Készítő *</label>
+                                <input type="text" id="newBookAuthor" required placeholder="pl. Kovács Dávid István">
+                            </div>
+                            <div class="form-group">
+                                <label for="newBookIllustrator">Illusztrálta / Rajzolta</label>
+                                <input type="text" id="newBookIllustrator" placeholder="pl. Sovány Léna">
+                            </div>
+                            <div class="form-group">
+                                <label for="newBookPublisher">Kiadó *</label>
+                                <input type="text" id="newBookPublisher" required placeholder="pl. OM Könyvek">
+                            </div>
+                            <div class="form-group">
+                                <label for="newBookPrice">Ár (Ft) *</label>
+                                <input type="number" id="newBookPrice" required placeholder="pl. 3500">
+                            </div>
+                            <div class="form-group">
+                                <label for="newBookOldPrice">Régi Ár / Akciós Ár (Opcionális Ft)</label>
+                                <input type="number" id="newBookOldPrice" placeholder="pl. 4990">
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn" style="background-color: #8e44ad; font-size: 18px;">✨ Új Könyv Létrehozása a Főoldalon</button>
+                    </form>
+                </div>
+
+                <!-- BÁRMELY KÖNYV ÁTÍRÁSA -->
+                <div class="admin-panel-box" style="border-color: #2980b9; background-color: #f4f9fc; max-width: 100%; margin-bottom: 30px;">
+                    <h3 style="color: #2980b9;">📝 Meglévő Termék Teljes Szerkesztése</h3>
+                    <form onsubmit="handleFullBookEdit(event)">
+                        <div class="form-group">
+                            <label for="selectBookToEdit">Válaszd ki a szerkesztendő könyvet:</label>
+                            <select id="selectBookToEdit">
+                                <option value="allatokvadonban">Állatok A Vadonban</option>
+                                <option value="paris">Szerelem Párizsban</option>
+                                <option value="furcsa">Egy furcsa család naplója</option>
+                                <option value="farocska">Az én farocskám - társas</option>
+                                <option value="kuflik">A kuflik és a nagy eső</option>
+                                <option value="zokni">Egy furcsa család naplója - pipa zokni</option>
+                                <option value="szivecskefej">Szivecskefej és a tó</option>
+                                <option value="kuflikbundle">Dániel András könyvgyűjtemény</option>
+                            </select>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="fullEditTitle">Új Cím</label>
+                                <input type="text" id="fullEditTitle" placeholder="Írd be az új címet">
+                            </div>
+                            <div class="form-group">
+                                <label for="fullEditAuthor">Új Író / Rajzoló</label>
+                                <input type="text" id="fullEditAuthor" placeholder="Írd be az új szerzőt">
+                            </div>
+                            <div class="form-group">
+                                <label for="fullEditPublisher">Új Kiadó</label>
+                                <input type="text" id="fullEditPublisher" placeholder="Írd be az új kiadót">
+                            </div>
+                            <div class="form-group">
+                                <label for="fullEditPrice">Új Ár (Ft)</label>
+                                <input type="number" id="fullEditPrice" placeholder="Írd be az új árat">
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn" style="background-color: #2980b9;">Módosítás Mentése a Kártyán</button>
+                    </form>
+                </div>
+
+                <!-- FEJLÉC ÉS RÓLUNK SZEKCIÓ MÓDOSÍTÁSA -->
+                <div class="admin-panel-box" style="border-color: #d35400; background-color: #fffaf5; max-width: 100%;">
+                    <h3 style="color: #d35400;">🌐 Főoldali Szövegek & Fejléc Módosítása</h3>
+                    <form onsubmit="handleSiteHeaderEdit(event)">
+                        <div class="form-group">
+                            <label for="siteHeaderTitle">Főoldali Óriáscím (H1)</label>
+                            <input type="text" id="siteHeaderTitle" placeholder="pl. Üdvözöljük a hivatalos OM Könyvek áruházban!">
+                        </div>
+                        <div class="form-group">
+                            <label for="siteHeaderSubtitle">Főoldali Alcím</label>
+                            <input type="text" id="siteHeaderSubtitle" placeholder="pl. A legjobb gyermekkönyvek és társasjátékok tárháza.">
+                        </div>
+                        <div class="form-group">
+                            <label for="siteAboutText">Rólunk Szekció Szövege</label>
+                            <textarea id="siteAboutText" rows="3" placeholder="Írd át a Rólunk bekezdést..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" style="background-color: #d35400;">Oldal Szövegeinek Frissítése</button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 OM Könyvek. Minden jog fenntartva.</p>
+        </div>
+    </footer>
+
+    <!-- OM MAIL MODAL (Írói email) -->
+    <div id="omMailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('omMailModal')">&times;</span>
+            <h2>📩 OM Mail (Írói)</h2>
+            <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Címzett: <strong>oroszmarci96@omkonyvek.hu</strong></p>
+            
+            <form onsubmit="handleOmMailSubmit(event)">
+                <div class="form-group">
+                    <label for="omMailEmail">Email *</label>
+                    <input type="email" id="omMailEmail" required placeholder="pl: tesztjozsika12@ommail.hu">
+                </div>
+                <div class="form-group">
+                    <label for="omMailName">Név *</label>
+                    <input type="text" id="omMailName" required placeholder="pl: Teszt József">
+                </div>
+                <div class="form-group">
+                    <label for="omMailDesc">Leírás *</label>
+                    <textarea id="omMailDesc" rows="5" required placeholder="pl: jelentkeznék helyesírás és hibaészlelés munkaállásra"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" style="background-color: #d35400;">Üzenet Küldése</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- GRAFIKAI OM MAIL MODAL (Sovány Léna részére) -->
+    <div id="graphicMailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('graphicMailModal')">&times;</span>
+            <h2>🎨 OM Mail (Grafikai & Illusztráció)</h2>
+            <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Címzett: <strong>info.om.konyvek@illusztrator.org</strong> (Sovány Léna)</p>
+            
+            <form onsubmit="handleGraphicMailSubmit(event)">
+                <div class="form-group">
+                    <label for="graphicMailEmail">Email *</label>
+                    <input type="email" id="graphicMailEmail" required placeholder="pl: tesztjozsika12@ommail.hu">
+                </div>
+                <div class="form-group">
+                    <label for="graphicMailName">Név *</label>
+                    <input type="text" id="graphicMailName" required placeholder="pl: Teszt József">
+                </div>
+                <div class="form-group">
+                    <label for="graphicMailDesc">Leírás / Illusztrációs megkeresés *</label>
+                    <textarea id="graphicMailDesc" rows="5" required placeholder="pl: Grafikai rajzokkal és könyvillusztrációval kapcsolatos kérdés..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn" style="background-color: #8e44ad;">Grafikai Üzenet Küldése</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BEJELENTKEZÉS MODAL -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Bejelentkezés</h2>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginName">Név *</label>
+                    <input type="text" id="loginName" name="username" required placeholder="Felhasználónév vagy Teljes név">
+                </div>
+                <div class="form-group">
+                    <label for="loginEmail">E-mail *</label>
+                    <input type="email" id="loginEmail" name="email" required placeholder="pelda@email.hu">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Jelszó *</label>
+                    <input type="password" id="loginPassword" name="password" required placeholder="******">
+                </div>
+                <button type="submit" class="submit-btn" style="background-color: #2c3e50;">Belépés</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PROFIL MODAL -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('profileModal')">&times;</span>
+            <h2>Profilom 👤</h2>
+            <div class="form-group">
+                <label for="customerCardNumber">Vásárlói kártya szám:</label>
+                <input type="text" id="customerCardNumber" oninput="saveCardNumberLive()">
+            </div>
+            <button class="submit-btn" style="background-color: #2980b9;" onclick="saveCardNumber()">Mentés</button>
+            <button class="logout-btn" onclick="handleLogout()">Kijelentkezés</button>
+        </div>
+    </div>
+
+    <!-- KOSÁR MODAL -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('cartModal')">&times;</span>
+            <h2>Kosaram 🛒</h2>
+            <div id="cartItemsContainer" class="cart-items-list"></div>
+            
+            <div id="cartTotalContainer" class="cart-total-display" style="display: none;">
+                Összesen: <span id="cartTotalAmount">0</span> Ft
+            </div>
+            
+            <!-- Google Űrlap Gomb a régi űrlap helyett -->
+            <div id="orderFormContainer" style="margin-top: 20px; text-align: center;">
+                <a href="https://forms.gle/UBWPYBmJHN51Rnte6" target="_blank" class="btn" style="background-color: #27ae60; width: 100%; display: block; padding: 14px; font-size: 16px;">
+                    Tovább az adatokhoz 📝
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Adatok betöltése localStorage-ból, ha léteznek
+        let cart = JSON.parse(localStorage.getItem('om_cart')) || [];
+        const defaultOrders = [];
+        const defaultSubscribers = [];
+        const defaultGraphicMails = [];
+        const defaultCorpUsers = [];
+
+        // KÉPGALÉRIA LOGIKA
+        let currentGalleryIndex = 0;
+        const totalGalleryImages = 3;
+
+        function changeGallery(direction) {
+            let nextIndex = currentGalleryIndex + direction;
+            if (nextIndex < 0 || nextIndex >= totalGalleryImages) return;
+            
+            document.getElementById(`kufimg-${currentGalleryIndex}`).classList.remove('active');
+            currentGalleryIndex = nextIndex;
+            document.getElementById(`kufimg-${currentGalleryIndex}`).classList.add('active');
+            
+            const prevBtn = document.getElementById('galBtnPrev');
+            const nextBtn = document.getElementById('galBtnNext');
+            
+            if (currentGalleryIndex === 0) {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'flex';
+            } else if (currentGalleryIndex === 1) {
+                prevBtn.style.display = 'flex';
+                nextBtn.style.display = 'flex';
+            } else if (currentGalleryIndex === 2) {
+                prevBtn.style.display = 'flex';
+                nextBtn.style.display = 'none';
+            }
+        }
+
+        const embkDatabase = {
+            '@omkonyvek.hu': '432463',
+            '@admin.om.hu': 'h6ehfw3',
+            '@mpkk.gov.hu': '86brgtd'
+        };
+
+        window.onload = function() {
+            renderOrders();
+            renderSubscribers();
+            renderGraphicMails();
+            renderCorporateUsers();
+            updateCartBadge();
+            updateEMBKCode();
+            
+            // Profil adatok visszatöltése
+            if(localStorage.getItem('om_card_number')) {
+                document.getElementById('customerCardNumber').value = localStorage.getItem('om_card_number');
+            }
+
+            // Bejelentkezett státusz ellenőrzése mentés alapján
+            const savedUser = localStorage.getItem('om_logged_user');
+            if(savedUser) {
+                const userData = JSON.parse(savedUser);
+                applyUserSession(userData.name, userData.domain, userData.isSuperOrCorp);
+            }
+        };
+
+        function updateEMBKCode() {
+            const selectedDomain = document.getElementById('corpDomainSelect').value;
+            const code = embkDatabase[selectedDomain];
+            document.getElementById('embkCodeDisplay').textContent = `Kód: ${code}`;
+        }
+
+        function slideRight() { document.getElementById('booksSlider').scrollLeft += 360; }
+        function openModal(modalId) { document.getElementById(modalId).style.display = 'flex'; }
+        function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
+
+        function openOmMailModal() { openModal('omMailModal'); }
+        function openGraphicMailModal() { openModal('graphicMailModal'); }
+
+        function handleOmMailSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById('omMailEmail').value;
+            const name = document.getElementById('omMailName').value;
+            const desc = document.getElementById('omMailDesc').value;
+
+            const newMail = { name: name, email: `${email} (OM Mail)`, desc: desc };
+
+            let subscribers = JSON.parse(localStorage.getItem('om_subscribers')) || defaultSubscribers;
+            subscribers.push(newMail);
+            localStorage.setItem('om_subscribers', JSON.stringify(subscribers));
+            
+            renderSubscribers();
+            alert("Üzenet sikeresen elküldve Orosz Marcell részére!");
+            closeModal('omMailModal');
+            event.target.reset();
+        }
+
+        function handleGraphicMailSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById('graphicMailEmail').value;
+            const name = document.getElementById('graphicMailName').value;
+            const desc = document.getElementById('graphicMailDesc').value;
+
+            const newGraphicMail = { name: name, email: `${email} (Grafikai)`, desc: desc };
+
+            let graphics = JSON.parse(localStorage.getItem('om_graphics_mails')) || defaultGraphicMails;
+            graphics.push(newGraphicMail);
+            localStorage.setItem('om_graphics_mails', JSON.stringify(graphics));
+
+            renderGraphicMails();
+            alert("Üzenet sikeresen elküldve Sovány Léna illusztrátor részére!");
+            closeModal('graphicMailModal');
+            event.target.reset();
+        }
+
+        function changeCounter(prodId, amount) {
+            const label = document.getElementById(`count-${prodId}`);
+            let current = parseInt(label.textContent) || 0;
+            current += amount;
+            if (current < 0) current = 0;
+            label.textContent = current;
+        }
+
+        function addSelectedToCart(prodId, itemTitle, itemPrice) {
+            const label = document.getElementById(`count-${prodId}`);
+            const qty = parseInt(label.textContent) || 0;
+            if (qty === 0) {
+                cart = cart.filter(item => item.title !== itemTitle);
+                localStorage.setItem('om_cart', JSON.stringify(cart));
+                updateCartBadge();
+                alert(`"${itemTitle}" eltávolítva.`);
+                return;
+            }
+            const existingItem = cart.find(item => item.title === itemTitle);
+            if (existingItem) { existingItem.quantity = qty; } else { cart.push({ title: itemTitle, price: itemPrice, quantity: qty }); }
+            
+            localStorage.setItem('om_cart', JSON.stringify(cart));
+            updateCartBadge();
+            alert(`Beállítva: ${qty} db a kosárban!`);
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        function handleSubscribeSubmit(event) {
+            event.preventDefault();
+            const newSubscriber = {
+                name: document.getElementById('subName').value,
+                email: document.getElementById('subEmail').value,
+                desc: document.getElementById('subDesc').value || "Nincs leírás"
+            };
+            let subscribers = JSON.parse(localStorage.getItem('om_subscribers')) || defaultSubscribers;
+            subscribers.push(newSubscriber);
+            localStorage.setItem('om_subscribers', JSON.stringify(subscribers));
+            renderSubscribers();
+            alert(`Sikeres feliratkozás!`);
+            event.target.reset();
+        }
+
+        function renderSubscribers() {
+            const tableBody = document.getElementById('subscribersTableBody');
+            if(!tableBody) return;
+            let subscribers = JSON.parse(localStorage.getItem('om_subscribers')) || defaultSubscribers;
+            tableBody.innerHTML = "";
+            subscribers.forEach(sub => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td><strong>${sub.name}</strong></td><td>${sub.email}</td><td>${sub.desc}</td>`;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function renderGraphicMails() {
+            const tableBody = document.getElementById('graphicsTableBody');
+            if(!tableBody) return;
+            let graphics = JSON.parse(localStorage.getItem('om_graphics_mails')) || defaultGraphicMails;
+            tableBody.innerHTML = "";
+            graphics.forEach(g => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td><strong>${g.name}</strong></td><td>${g.email}</td><td>${g.desc}</td>`;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function handleCorporateRegister(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('corpFullName').value;
+            const emailUser = document.getElementById('corpEmailUser').value.trim().toLowerCase().replace(/[^a-z0-9.]/g, '');
+            const selectedDomain = document.getElementById('corpDomainSelect').value;
+            const generatedEmail = `${emailUser}${selectedDomain}`;
+            const password = document.getElementById('corpPassword').value;
+
+            if(!emailUser) { alert("Érvénytelen azonosító!"); return; }
+
+            const newCorpUser = { name: fullName, email: generatedEmail, password: password };
+            let corpUsers = JSON.parse(localStorage.getItem('om_corporate_users')) || defaultCorpUsers;
+            
+            if(corpUsers.some(user => user.email === generatedEmail)) {
+                alert("Ez az e-mail cím már használatban van!");
+                return;
+            }
+
+            corpUsers.push(newCorpUser);
+            localStorage.setItem('om_corporate_users', JSON.stringify(corpUsers));
+            renderCorporateUsers();
+            alert(`Biztonságos fiók rögzítve!\nE-mail: ${generatedEmail}`);
+            event.target.reset();
+            updateEMBKCode();
+        }
+
+        function renderCorporateUsers() {
+            const tableBody = document.getElementById('corporateUsersTableBody');
+            if(!tableBody) return;
+            let corpUsers = JSON.parse(localStorage.getItem('om_corporate_users')) || defaultCorpUsers;
+            tableBody.innerHTML = "";
+            corpUsers.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td><strong>${user.name}</strong></td><td><span style="color: #27ae60; font-weight: bold;">${user.email}</span></td><td><code>${user.password}</code></td>`;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function openCartModal() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalContainer = document.getElementById('cartTotalContainer');
+            container.innerHTML = "";
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p>A kosarad üres.</p>`;
+                totalContainer.style.display = "none";
+            } else {
+                totalContainer.style.display = "block";
+                let originalTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                
+                cart.forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = "cart-item";
+                    div.innerHTML = `<span>📦 ${item.title} x ${item.quantity} db</span><span>${item.price * item.quantity} Ft</span><button class="remove-item-btn" onclick="removeFromCart(${index})">Törlés</button>`;
+                    container.appendChild(div);
+                });
+                document.getElementById('cartTotalAmount').textContent = originalTotal;
+            }
+            openModal('cartModal');
+        }
+
+        function removeFromCart(index) { 
+            cart.splice(index, 1); 
+            localStorage.setItem('om_cart', JSON.stringify(cart));
+            updateCartBadge(); 
+            openCartModal(); 
+        }
+
+        function renderOrders() {
+            const tableBody = document.getElementById('ordersTableBody');
+            if(!tableBody) return;
+            let orders = JSON.parse(localStorage.getItem('om_orders')) || defaultOrders;
+            tableBody.innerHTML = "";
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td><strong>${order.book}</strong></td><td>${order.name}</td><td>${order.phone}</td><td>${order.email}</td><td>${order.address}</td>`;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function handleBookEdit(event) {
+            event.preventDefault();
+            const newTitle = document.getElementById('editBookTitle').value.trim();
+            const newPrice = document.getElementById('editBookPrice').value.trim();
+
+            if(newTitle) {
+                document.getElementById('display-title-furcsa').innerHTML = newTitle.replace(" ", "<br>");
+                document.getElementById('card-title-furcsa').textContent = newTitle;
+            }
+            if(newPrice) {
+                document.getElementById('card-price-furcsa').textContent = newPrice;
+            }
+            alert("Könyv adatai sikeresen frissítve a főoldalon!");
+            event.target.reset();
+        }
+
+        /* --- EXTRA FUNKCIÓ: EGÉSZ OLDAL MÓDOSÍTÁSA A LEGFŐBB ADMINNAK --- */
+        
+        // 1. ÚJ KÖNYV LÉTREHOZÁSA
+        function handleAddNewBook(event) {
+            event.preventDefault();
+            const title = document.getElementById('newBookTitle').value.trim();
+            const author = document.getElementById('newBookAuthor').value.trim();
+            const illustrator = document.getElementById('newBookIllustrator').value.trim();
+            const publisher = document.getElementById('newBookPublisher').value.trim();
+            const price = document.getElementById('newBookPrice').value.trim();
+            const oldPrice = document.getElementById('newBookOldPrice').value.trim();
+
+            const newCardId = 'custom-' + Date.now();
+
+            let priceHtml = `<span class="normal-price">${price} Ft</span>`;
+            if (oldPrice) {
+                priceHtml = `<span class="old-price">${oldPrice} Ft</span><span class="current-price">${price}</span> Ft`;
+            }
+
+            const newCardHTML = `
+                <div class="book-card" id="card-${newCardId}">
+                    <div class="cover-wrapper">
+                        <div class="book-cover-custom" style="background: #fff0f5; border-color: #8e44ad;">
+                            <div class="cover-author">${author}</div>
+                            <div class="cover-title">${title}</div>
+                            <div class="cover-subtitle">${illustrator ? 'Rajzolta: ' + illustrator : ''}</div>
+                            <div class="cover-publisher">${publisher}</div>
+                        </div>
+                    </div>
+                    <h3 id="card-title-${newCardId}">${title}</h3>
+                    <p class="meta-info">Szerző: <span id="card-author-${newCardId}">${author}</span></p>
+                    <p class="publisher-info">Kiadó: <span id="card-pub-${newCardId}">${publisher}</span></p>
+                    <div class="price-tag">${priceHtml}</div>
+                    <div class="quantity-controller">
+                        <button class="qty-btn" onclick="changeCounter('${newCardId}', -1)">-</button>
+                        <span class="qty-number" id="count-${newCardId}">0</span>
+                        <button class="qty-btn" onclick="changeCounter('${newCardId}', 1)">+</button>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn cart-btn" onclick="addSelectedToCart('${newCardId}', '${title}', ${price})">Kosárba (CSAK KÉZPÉNZ!)</button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('booksSlider').insertAdjacentHTML('beforeend', newCardHTML);
+
+            // Hozzáadás a szerkeszthető opciókhoz is
+            const selectDropdown = document.getElementById('selectBookToEdit');
+            const opt = document.createElement('option');
+            opt.value = newCardId;
+            opt.textContent = title;
+            selectDropdown.appendChild(opt);
+
+            alert(`Sikeresen hozzáadva az új könyv: "${title}"!`);
+            event.target.reset();
+        }
+
+        // 2. MEGLÉVŐ TERMÉK TELJES ÁTÍRÁSA
+        function handleFullBookEdit(event) {
+            event.preventDefault();
+            const selectedId = document.getElementById('selectBookToEdit').value;
+            const newTitle = document.getElementById('fullEditTitle').value.trim();
+            const newAuthor = document.getElementById('fullEditAuthor').value.trim();
+            const newPublisher = document.getElementById('fullEditPublisher').value.trim();
+            const newPrice = document.getElementById('fullEditPrice').value.trim();
+
+            if (newTitle) {
+                const titleEl = document.getElementById(`card-title-${selectedId}`);
+                if(titleEl) titleEl.textContent = newTitle;
+                const dispTitle = document.getElementById(`display-title-${selectedId}`);
+                if(dispTitle) dispTitle.innerHTML = newTitle.replace(" ", "<br>");
+            }
+            if (newAuthor) {
+                const authorEl = document.getElementById(`card-author-${selectedId}`);
+                if(authorEl) authorEl.textContent = newAuthor;
+                const dispAuthor = document.getElementById(`display-author-${selectedId}`);
+                if(dispAuthor) dispAuthor.textContent = newAuthor;
+            }
+            if (newPublisher) {
+                const pubEl = document.getElementById(`card-pub-${selectedId}`);
+                if(pubEl) pubEl.textContent = newPublisher;
+                const dispPub = document.getElementById(`display-pub-${selectedId}`);
+                if(dispPub) dispPub.textContent = newPublisher;
+            }
+            if (newPrice) {
+                const priceEl = document.getElementById(`card-price-${selectedId}`);
+                if(priceEl) priceEl.textContent = newPrice;
+            }
+
+            alert("A kiválasztott termék sikeresen frissítve lett a főoldalon!");
+            event.target.reset();
+        }
+
+        // 3. FŐOLDALI CÍMEK ÉS RÓLUNK SZÖVEG MÓDOSÍTÁSA
+        function handleSiteHeaderEdit(event) {
+            event.preventDefault();
+            const newH1 = document.getElementById('siteHeaderTitle').value.trim();
+            const newSub = document.getElementById('siteHeaderSubtitle').value.trim();
+            const newAbout = document.getElementById('siteAboutText').value.trim();
+
+            if (newH1) document.getElementById('hero-title-text').textContent = newH1;
+            if (newSub) document.getElementById('hero-sub-text').textContent = newSub;
+            if (newAbout) document.getElementById('about-text').textContent = newAbout;
+
+            alert("A weboldal főoldali szövegei sikeresen átírva!");
+            event.target.reset();
+        }
+
+        function sendAdminEmail(event) {
+            event.preventDefault();
+            alert(`E-mail sikeresen elküldve a következő címre: ${document.getElementById('adminEmailTo').value}`);
+            event.target.reset();
+        }
+
+        // BEJELENTKEZÉS KEZELÉSE ÉS MENTÉSE
+        function handleLogin(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('loginName').value.trim();
+            const emailInput = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const passwordInput = document.getElementById('loginPassword').value;
+            
+            document.querySelectorAll('.permission-block').forEach(b => b.style.display = 'none');
+
+            let isAuthorized = false;
+            let loggedInDomain = "";
+            let displayName = nameInput;
+
+            // Legfőbb Adminisztrátorok ellenőrzése
+            if ((nameInput === "Kovács Dávid István" && emailInput === "sajtokozelemeny.omkonyvek.info@mpkk.gov.hu" && passwordInput === "kovdavisvokxd") ||
+                (nameInput === "Admin" && emailInput === "admin@gmail.com" && passwordInput === "adminvagycicus") || 
+                (nameInput === "Orosz Marcell" && emailInput === "oroszmarci96@omkonyvek.hu" && passwordInput === "szivecskefej")) {
+                isAuthorized = true;
+                loggedInDomain = "SUPER_ADMIN";
+                displayName = nameInput;
+            } 
+            else if (nameInput === "Sovány Léna" && emailInput === "info.om.konyvek@illusztrator.org" && passwordInput === "omrajzok") {
+                isAuthorized = true;
+                loggedInDomain = "GRAPHIC_ADMIN";
+                displayName = nameInput;
+            }
+            else {
+                let corpUsers = JSON.parse(localStorage.getItem('om_corporate_users')) || defaultCorpUsers;
+                const validCorpUser = corpUsers.find(user => user.email === emailInput && user.password === passwordInput);
+                
+                if (validCorpUser) {
+                    isAuthorized = true;
+                    displayName = validCorpUser.name;
+                    if(emailInput.endsWith('@omkonyvek.hu')) loggedInDomain = "@omkonyvek.hu";
+                    else if(emailInput.endsWith('@admin.om.hu')) loggedInDomain = "@admin.om.hu";
+                    else if(emailInput.endsWith('@mpkk.gov.hu')) loggedInDomain = "@mpkk.gov.hu";
+                }
+            }
+
+            // Bejelentkezett session mentése localStorage-ba
+            localStorage.setItem('om_logged_user', JSON.stringify({ name: displayName, domain: loggedInDomain, isSuperOrCorp: isAuthorized }));
+
+            applyUserSession(displayName, loggedInDomain, isAuthorized);
+            closeModal('loginModal');
+        }
+
+        function applyUserSession(displayName, loggedInDomain, isAuthorized) {
+            document.getElementById('loginBtn').style.display = "none";
+            document.getElementById('userBadge').textContent = `👤 ${displayName}`;
+            document.getElementById('userBadge').style.display = "block";
+
+            if (isAuthorized) {
+                document.getElementById('userBadge').style.backgroundColor = "#c0392b";
+                document.getElementById('adminSection').style.display = "block";
+                document.getElementById('adminMenuLink').style.display = "block";
+
+                document.getElementById('block-orders').style.display = 'block';
+
+                if (loggedInDomain === "SUPER_ADMIN" || loggedInDomain === "@mpkk.gov.hu") {
+                    document.getElementById('block-subscribers').style.display = 'block';
+                    document.getElementById('block-graphics').style.display = 'block';
+                    document.getElementById('block-corporate-list').style.display = 'block';
+                    document.getElementById('block-emailsender').style.display = 'block';
+                    document.getElementById('block-bookeditor').style.display = 'block';
+                    document.getElementById('block-full-site-editor').style.display = 'block';
+                } 
+                else if (loggedInDomain === "GRAPHIC_ADMIN") {
+                    document.getElementById('block-graphics').style.display = 'block';
+                    document.getElementById('block-emailsender').style.display = 'block';
+                }
+                else if (loggedInDomain === "@admin.om.hu") {
+                    document.getElementById('block-subscribers').style.display = 'block';
+                    document.getElementById('block-graphics').style.display = 'block';
+                    document.getElementById('block-emailsender').style.display = 'block';
+                } 
+                else if (loggedInDomain === "@omkonyvek.hu") {
+                    document.getElementById('block-subscribers').style.display = 'block';
+                }
+            } else {
+                document.getElementById('userBadge').style.backgroundColor = "#2c3e50";
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('om_logged_user');
+            document.getElementById('userBadge').style.display = "none";
+            document.getElementById('adminSection').style.display = "none";
+            document.getElementById('adminMenuLink').style.display = "none";
+            closeModal('profileModal');
+            location.reload();
+        }
+
+        function saveCardNumber() { 
+            localStorage.setItem('om_card_number', document.getElementById('customerCardNumber').value); 
+            alert("Vásárlói kártyaszám sikeresen elmentve!");
+            closeModal('profileModal'); 
+        }
+
+        function saveCardNumberLive() {
+            localStorage.setItem('om_card_number', document.getElementById('customerCardNumber').value);
+        }
+
+        window.onclick = function(event) { if (event.target.classList.contains('modal')) { event.target.style.display = "none"; } }
+    </script>
+</body>
+</html>
